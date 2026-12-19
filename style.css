@@ -1,0 +1,113 @@
+:root {
+  --yellow: #EBBD22;
+  --ochre: #C99A0E;
+  --cream: #F2E6C4;
+  --ink: #111111;
+  --charcoal: #2A2824;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 5vw;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.logo svg { width: 44px; height: 44px; flex: none; }
+
+.logo span {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+nav ul {
+  display: flex;
+  gap: 2vw;
+  list-style: none;
+}
+
+nav a {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+/* Main */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6vh 5vw 10vh;
+}
+
+.hero-mark { width: min(28vw, 220px); height: auto; margin-bottom: 32px; }
+
+h1 {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(56px, 12vw, 180px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  margin-top: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+}
+
+/* Footer */
+.site-footer {
+  padding: 24px 5vw;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .site-header { flex-direction: column; align-items: flex-start; }
+  nav ul { gap: 20px; }
+  .site-footer { flex-direction: column; gap: 6px; }
+}
